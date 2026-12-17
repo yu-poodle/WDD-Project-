@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"> 
+
+    <title>{% block title %}World Hotel{% endblock %}</title>
+</head>
+<body>
+
+
+<header class="site-header">
+
+    <div class="nav-container">
+
+        <!Logo and brand name!>
+        <a href="{{ url_for('hello') }}" class="brand">
+
+            <div class="brand-logo">
+                WH
+            </div>
+
+            <span>WORLD HOTELS</span>
+
+        </a>
+
+
+        <! Navigation links !>
+        <nav class="nav-links">
+
+            <a href="{{ url_for('hello') }}" class="active">Home</a>
+
+            <a href="#">Destinations</a>
+
+            <a href="#">Our Hotels</a>
+
+            <a href="#">Offers</a>
+
+            <a href="#">About</a>
+
+        </nav>
+
+
+        <!Account links!>
+        <div class="nav-account">
+
+            <a href="#" class="login-link">Login</a>
+
+            <a href="#" class="register-link">Register</a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>
