@@ -8,6 +8,13 @@
     <h1>World Hotels</h1>
     <p>Online room booking across 17 UK cities.</p>
 
+    <div class="hero-actions">
+        <a href="{{ url_for('destinations') }}" class="btn-primary">Explore Destinations</a>
+        <a href="{{ url_for('booking') }}" class="btn-outline">Book a Room</a>
+    </div>
+</div>
+
+<section class="search-section">
     <form action="{{ url_for('hotels') }}" method="get" class="search-bar">
         <div class="search-field">
             <label for="city">City</label>
@@ -68,9 +75,9 @@
 
         <button type="submit" class="btn-primary search-btn">Search</button>
     </form>
-</div>
+</section>
 
-<section class="page-section">
+<section class="page-section home-overview">
     <div class="page-header">
         <h2>Booking Overview</h2>
         <p>Key details for planning your stay with World Hotels.</p>

@@ -104,6 +104,24 @@ img {
     color: var(--text-muted);
 }
 
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.hero-actions .btn-primary,
+.hero-actions .btn-outline {
+    margin-top: 0;
+    align-self: auto;
+    padding: 12px 24px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
 
 /* 
    6. NAVIGATION BAR
@@ -124,17 +142,17 @@ img {
 }
 
 .nav-container {
-    max-width: 1250px;
-    min-height: 85px;
+    max-width: 1200px;
+    min-height: 76px;
 
     margin: 0 auto;
-    padding: 0 30px;
+    padding: 0 32px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    gap: 30px;
+    gap: 24px;
 }
 
 
@@ -143,10 +161,10 @@ img {
 .brand {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 
     color: var(--gold-bright);
-    font-size: 19px;
+    font-size: 16px;
     font-weight: bold;
     letter-spacing: 2px;
 
@@ -154,8 +172,8 @@ img {
 }
 
 .brand-logo {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
 
     display: flex;
     align-items: center;
@@ -167,9 +185,9 @@ img {
     background: var(--crimson);
 
     color: var(--gold-bright);
-    font-size: 15px;
+    font-size: 13px;
 
-    box-shadow: 0 0 18px var(--crimson-glow);
+    box-shadow: 0 0 14px var(--crimson-glow);
 }
 
 
@@ -178,16 +196,17 @@ img {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 35px;
+    gap: 32px;
 }
 
 .nav-links a {
     position: relative;
 
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
+    white-space: nowrap;
 
     transition: color 0.3s var(--ease-occult);
 }
@@ -226,13 +245,15 @@ img {
 .nav-account {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
+    white-space: nowrap;
 }
 
 .login-link {
     color: var(--text-muted);
-    font-size: 13px;
-    letter-spacing: 1px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
 
     transition: color 0.3s ease;
 }
@@ -242,13 +263,13 @@ img {
 }
 
 .register-link {
-    padding: 11px 20px;
+    padding: 9px 18px;
 
     border: 1px solid var(--gold-dim);
 
     color: var(--gold-bright);
-    font-size: 12px;
-    letter-spacing: 1px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
 
     transition: all 0.3s ease;
@@ -435,6 +456,7 @@ img {
     background: var(--chamber);
     border: 1px solid var(--gold-dim);
     color: var(--text);
+    color-scheme: dark;
     font-family: inherit;
     font-size: 15px;
 }
@@ -506,24 +528,35 @@ img {
    9. SEARCH & FILTER BAR
 */
 
+.search-section {
+    background: var(--obsidian);
+    border-top: 1px solid var(--gold-dim);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 28px 30px;
+}
+
 .search-bar,
 .filter-bar {
     width: 100%;
     max-width: 1080px;
-    margin-top: 24px;
-    padding: 20px;
+    margin: 0 auto;
+    padding: 20px 22px;
 
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: 1.35fr 1.15fr 1.15fr 0.95fr 0.6fr 0.85fr auto;
     gap: 12px;
     align-items: end;
 
-    background: rgba(12, 15, 23, 0.9);
+    background: var(--chamber);
     border: 1px solid var(--border);
 }
 
 .filter-bar {
     margin: 0 auto 40px;
+}
+
+.home-overview {
+    padding-top: 70px;
 }
 
 .search-field {
@@ -543,17 +576,21 @@ img {
 .search-field input,
 .search-field select {
     width: 100%;
-    padding: 9px 10px;
+    height: 40px;
+    padding: 0 10px;
     background: var(--chamber);
     border: 1px solid var(--gold-dim);
     color: var(--text);
+    color-scheme: dark;
     font-family: inherit;
     font-size: 14px;
 }
 
 .search-btn {
     margin-top: 0;
-    padding: 10px 16px;
+    height: 40px;
+    padding: 0 22px;
+    white-space: nowrap;
 }
 
 
@@ -816,6 +853,11 @@ img {
 @media (max-width: 950px) {
     .two-col {
         grid-template-columns: 1fr;
+    }
+
+    .search-bar,
+    .filter-bar {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     }
 
     .hero h1 {

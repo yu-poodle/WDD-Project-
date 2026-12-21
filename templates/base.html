@@ -34,11 +34,9 @@
 
             <a href="{{ url_for('destinations') }}" class="{% if request.endpoint == 'destinations' %}active{% endif %}">Destinations</a>
 
-            <a href="{{ url_for('hotels') }}" class="{% if request.endpoint == 'hotels' %}active{% endif %}">Our Hotels</a>
+            <a href="{{ url_for('hotels') }}" class="{% if request.endpoint == 'hotels' %}active{% endif %}">Hotels</a>
 
             <a href="{{ url_for('offers') }}" class="{% if request.endpoint == 'offers' %}active{% endif %}">Offers</a>
-
-            <a href="{{ url_for('bookings') }}" class="{% if request.endpoint == 'bookings' %}active{% endif %}">My Bookings</a>
 
             <a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a>
 
