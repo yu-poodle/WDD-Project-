@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Destinations - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="page-header">
+        <h1>UK Destinations</h1>
+        <p>Standard room rates (GBP per night) and total capacity across all 17 World Hotels cities.</p>
+    </div>
+
+    <div class="info-note">
+        <p><strong>Season Guide:</strong> Peak season runs <strong>April – August</strong> and <strong>November – December</strong> (inclusive). Off-peak season applies to all other months based on check-in date.</p>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>City</th>
+                    <th>Capacity (Rooms)</th>
+                    <th>Peak Rate (GBP)</th>
+                    <th>Off-Peak Rate (GBP)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Aberdeen</td><td>90</td><td>£140</td><td>£70</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Belfast</td><td>80</td><td>£130</td><td>£70</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Birmingham</td><td>110</td><td>£150</td><td>£75</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Bournemouth</td><td>90</td><td>£130</td><td>£70</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Bristol</td><td>100</td><td>£140</td><td>£70</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Cardiff</td><td>90</td><td>£130</td><td>£70</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Edinburgh</td><td>120</td><td>£160</td><td>£80</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Glasgow</td><td>140</td><td>£150</td><td>£75</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Kent</td><td>100</td><td>£140</td><td>£80</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>London</td><td>160</td><td>£200</td><td>£100</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Manchester</td><td>150</td><td>£180</td><td>£90</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>New Castle</td><td>90</td><td>£120</td><td>£70</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Norwich</td><td>90</td><td>£130</td><td>£70</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Nottingham</td><td>110</td><td>£130</td><td>£70</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Oxford</td><td>90</td><td>£180</td><td>£90</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Plymouth</td><td>80</td><td>£180</td><td>£90</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+                <tr><td>Swansea</td><td>70</td><td>£130</td><td>£70</td><td><a href="{{ url_for('hotels') }}" class="btn-small">View Rooms</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,12 +1,103 @@
 {% extends "base.html" %}
 
-{% block title %}Home - World Hotel {% endblock %}
+{% block title %}Home - World Hotels{% endblock %}
 
 {% block content %}
 
 <div class="hero">
     <h1>World Hotels</h1>
-    <p>Experience exceptional hospitality.</p>
+    <p>Online room booking across 17 UK cities.</p>
+
+    <form action="{{ url_for('hotels') }}" method="get" class="search-bar">
+        <div class="search-field">
+            <label for="city">City</label>
+            <select id="city" name="city">
+                <option value="">All UK Cities</option>
+                <option>Aberdeen</option>
+                <option>Belfast</option>
+                <option>Birmingham</option>
+                <option>Bournemouth</option>
+                <option>Bristol</option>
+                <option>Cardiff</option>
+                <option>Edinburgh</option>
+                <option>Glasgow</option>
+                <option>Kent</option>
+                <option>London</option>
+                <option>Manchester</option>
+                <option>Newcastle</option>
+                <option>Norwich</option>
+                <option>Nottingham</option>
+                <option>Oxford</option>
+                <option>Plymouth</option>
+                <option>Swansea</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label for="checkin">Check-in</label>
+            <input type="date" id="checkin" name="checkin">
+        </div>
+
+        <div class="search-field">
+            <label for="checkout">Check-out</label>
+            <input type="date" id="checkout" name="checkout">
+        </div>
+
+        <div class="search-field">
+            <label for="room_type">Room Type</label>
+            <select id="room_type" name="room_type">
+                <option>Standard</option>
+                <option>Double</option>
+                <option>Family</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label for="rooms">Rooms</label>
+            <input type="number" id="rooms" name="rooms" min="1" max="10" value="1">
+        </div>
+
+        <div class="search-field">
+            <label for="currency">Currency</label>
+            <select id="currency" name="currency">
+                <option value="GBP">GBP (£)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-primary search-btn">Search</button>
+    </form>
 </div>
+
+<section class="page-section">
+    <div class="page-header">
+        <h2>Booking Overview</h2>
+        <p>Key details for planning your stay with World Hotels.</p>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <span class="card-label">Locations</span>
+            <h2>17 UK Cities</h2>
+            <p>Peak season applies Apr–Aug and Nov–Dec. Off-peak rates apply in remaining months.</p>
+            <a href="{{ url_for('destinations') }}" class="btn-outline">View Cities &amp; Rates</a>
+        </div>
+
+        <div class="card">
+            <span class="card-label">Room Options</span>
+            <h2>3 Room Types</h2>
+            <p>Standard (1 guest), Double (up to 2 guests), and Family (up to 4 guests) with Wi-Fi, TV, mini-bar &amp; breakfast.</p>
+            <a href="{{ url_for('hotels') }}" class="btn-outline">Browse Rooms</a>
+        </div>
+
+        <div class="card">
+            <span class="card-label">Advance Savings</span>
+            <h2>Up to 30% Off</h2>
+            <p>Book up to 90 days ahead to unlock advance discounts. Maximum stay is 30 days per booking.</p>
+            <a href="{{ url_for('offers') }}" class="btn-outline">View Policies</a>
+        </div>
+    </div>
+</section>
 
 {% endblock %}

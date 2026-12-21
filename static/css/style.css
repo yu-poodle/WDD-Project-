@@ -63,18 +63,36 @@ img {
 
 /* 5.Homepage hero section */
 
+
+
 .hero {
-    min-height: 80vh;
+    min-height: 85vh;
 
     display: flex;
     flex-direction: column;
-
     justify-content: center;
     align-items: center;
 
     text-align: center;
     gap: 15px;
+
+    padding: 40px 20px;
+
+    background-image:
+    linear-gradient(
+        rgba(6, 7, 12, 0.40),
+        rgba(6, 7, 12, 0.70)
+    ),
+        url("/static/images/image1.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding-top: 120px;
 }
+
+
 
 .hero h1 {
     font-size: 64px;
@@ -93,7 +111,14 @@ img {
 
 .site-header {
     width: 100%;
-    background: rgba(6, 7, 12, 0.96);
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+
+    background: rgba(6, 7, 12, 0.78);
+    backdrop-filter: blur(10px);
 
     border-bottom: 1px solid var(--gold-dim);
 }
@@ -253,3 +278,587 @@ img {
     }
 
 }
+
+
+/* 
+   7. SUBPAGES (SIMPLE LAYOUT)
+*/
+
+.page-section {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 140px 30px 70px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.page-header h1 {
+    font-size: 44px;
+    color: var(--gold-bright);
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    font-size: 17px;
+    color: var(--text-muted);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: var(--obsidian);
+    border: 1px solid var(--border);
+    padding: 28px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    transition: border-color 0.3s var(--ease-occult);
+}
+
+.card:hover {
+    border-color: var(--gold);
+}
+
+.card h2 {
+    font-size: 24px;
+    color: var(--gold-bright);
+}
+
+.card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.card-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.card-meta {
+    margin-top: auto;
+    color: var(--gold-bright);
+    font-size: 14px;
+}
+
+.about-card {
+    margin-bottom: 28px;
+}
+
+.btn-outline {
+    margin-top: auto;
+    align-self: flex-start;
+
+    padding: 9px 18px;
+    border: 1px solid var(--gold-dim);
+
+    color: var(--gold-bright);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    color: var(--void);
+    border-color: var(--gold);
+}
+
+
+/* 
+   8. LOGIN & REGISTER FORMS
+*/
+
+.auth-section {
+    display: flex;
+    justify-content: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+
+    background: var(--obsidian);
+    border: 1px solid var(--border);
+    padding: 36px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.auth-card h1 {
+    font-size: 32px;
+    color: var(--gold-bright);
+}
+
+.auth-card > p {
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+.simple-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.form-group input {
+    padding: 11px 12px;
+    background: var(--chamber);
+    border: 1px solid var(--gold-dim);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.btn-primary {
+    margin-top: 6px;
+    padding: 12px 20px;
+
+    background: var(--crimson);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-bright);
+
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--crimson-bright);
+    border-color: var(--gold);
+}
+
+.auth-switch {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.auth-switch a {
+    color: var(--gold-bright);
+    text-decoration: underline;
+}
+
+.form-group select {
+    padding: 11px 12px;
+    background: var(--chamber);
+    border: 1px solid var(--gold-dim);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.form-group select:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.full-btn {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* 
+   9. SEARCH & FILTER BAR
+*/
+
+.search-bar,
+.filter-bar {
+    width: 100%;
+    max-width: 1080px;
+    margin-top: 24px;
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    align-items: end;
+
+    background: rgba(12, 15, 23, 0.9);
+    border: 1px solid var(--border);
+}
+
+.filter-bar {
+    margin: 0 auto 40px;
+}
+
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.search-field label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.search-field input,
+.search-field select {
+    width: 100%;
+    padding: 9px 10px;
+    background: var(--chamber);
+    border: 1px solid var(--gold-dim);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search-btn {
+    margin-top: 0;
+    padding: 10px 16px;
+}
+
+
+/* 
+   10. TABLES, BADGES, POLICIES & SUMMARY
+*/
+
+.section-subtitle {
+    margin: 34px 0 18px;
+}
+
+.section-subtitle h2 {
+    font-size: 26px;
+    color: var(--gold-bright);
+}
+
+.section-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.info-note {
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    background: var(--obsidian);
+    border-left: 3px solid var(--gold);
+    border-top: 1px solid var(--gold-dim);
+    border-right: 1px solid var(--gold-dim);
+    border-bottom: 1px solid var(--gold-dim);
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.compact-note {
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+.policy-box {
+    margin-top: 32px;
+    padding: 26px;
+    background: var(--obsidian);
+    border: 1px solid var(--border);
+}
+
+.policy-box h2 {
+    font-size: 24px;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+}
+
+.policy-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--gold-dim);
+}
+
+.data-table th {
+    color: var(--gold-bright);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--chamber);
+}
+
+.data-table td {
+    color: var(--text-muted);
+}
+
+.data-table tr:hover td {
+    color: var(--text);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border: 1px solid var(--gold-dim);
+}
+
+.badge-available {
+    color: var(--gold-bright);
+    background: rgba(201, 166, 107, 0.12);
+}
+
+.badge-booked {
+    color: #f3c4cb;
+    background: rgba(143, 29, 44, 0.35);
+    border-color: var(--crimson-bright);
+}
+
+.btn-small {
+    display: inline-block;
+    padding: 6px 11px;
+    background: transparent;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-bright);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.btn-small:hover {
+    background: var(--gold);
+    color: var(--void);
+}
+
+.btn-danger:hover {
+    background: var(--crimson);
+    border-color: var(--crimson-bright);
+    color: var(--text);
+}
+
+.actions-cell {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold-dim);
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.summary-total {
+    color: var(--gold-bright);
+    font-size: 17px;
+    font-weight: bold;
+    border-bottom: none;
+    padding-top: 6px;
+}
+
+.receipt-card {
+    width: 100%;
+    max-width: 560px;
+}
+
+.btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+
+/* 
+   11. FOOTER
+*/
+
+.site-footer {
+    margin-top: 60px;
+    background: var(--obsidian);
+    border-top: 1px solid var(--gold-dim);
+}
+
+.footer-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 40px 30px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 28px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-brand {
+    color: var(--gold-bright);
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-heading {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.footer-text,
+.footer-col a {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.footer-col a:hover {
+    color: var(--gold-bright);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 16px 20px;
+    border-top: 1px solid var(--gold-dim);
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+
+/* 
+   12. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+*/
+
+@media (max-width: 950px) {
+    .two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-section {
+        padding: 200px 18px 50px;
+    }
+
+    .hero {
+        padding-top: 200px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .page-header h1 {
+        font-size: 32px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-container {
+        gap: 14px;
+        padding: 14px 16px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .footer-container {
+        padding: 30px 18px;
+    }
+}
+

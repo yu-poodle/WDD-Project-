@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Portal - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="page-header">
+        <h1>Admin Portal</h1>
+        <p>UI layout for hotel management, room status, currencies, users, and reports.</p>
+    </div>
+
+    <!-- Admin Reports Summary -->
+    <div class="card-grid">
+        <div class="card">
+            <span class="card-label">Report</span>
+            <h2>Monthly Sales</h2>
+            <p>Track total monthly revenue across all UK properties.</p>
+            <button type="button" class="btn-outline">View Report</button>
+        </div>
+
+        <div class="card">
+            <span class="card-label">Report</span>
+            <h2>Sales by Hotel</h2>
+            <p>Compare performance and bookings across all 17 cities.</p>
+            <button type="button" class="btn-outline">View Report</button>
+        </div>
+
+        <div class="card">
+            <span class="card-label">Report</span>
+            <h2>Top Customers</h2>
+            <p>List highest-value and most frequent guests.</p>
+            <button type="button" class="btn-outline">View Report</button>
+        </div>
+
+        <div class="card">
+            <span class="card-label">Report</span>
+            <h2>Profit / Loss</h2>
+            <p>Identify profitable hotels and hotels operating at a loss.</p>
+            <button type="button" class="btn-outline">View Report</button>
+        </div>
+    </div>
+
+    <!-- Manage Hotels & Prices -->
+    <div class="policy-box">
+        <div class="section-bar">
+            <h2>Manage Hotels &amp; Prices</h2>
+            <button type="button" class="btn-small">+ Add Hotel</button>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>City</th>
+                        <th>Capacity</th>
+                        <th>Peak Rate (GBP)</th>
+                        <th>Off-Peak Rate (GBP)</th>
+                        <th>Room Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>London</td>
+                        <td>160</td>
+                        <td>£200</td>
+                        <td>£100</td>
+                        <td><span class="badge badge-available">Available</span></td>
+                        <td class="actions-cell">
+                            <button type="button" class="btn-small">Edit</button>
+                            <button type="button" class="btn-small">Toggle Status</button>
+                            <button type="button" class="btn-small btn-danger">Remove</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Manchester</td>
+                        <td>150</td>
+                        <td>£180</td>
+                        <td>£90</td>
+                        <td><span class="badge badge-booked">Booked</span></td>
+                        <td class="actions-cell">
+                            <button type="button" class="btn-small">Edit</button>
+                            <button type="button" class="btn-small">Toggle Status</button>
+                            <button type="button" class="btn-small btn-danger">Remove</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Currencies & Exchange Rates + Constraints -->
+    <div class="two-col">
+        <div class="card">
+            <h2>Currencies &amp; Exchange Rates</h2>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Currency</th>
+                            <th>Rate (from GBP)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>GBP (£)</td><td>1.00</td><td><button type="button" class="btn-small">Edit</button></td></tr>
+                        <tr><td>USD ($)</td><td>1.27</td><td><button type="button" class="btn-small">Edit</button></td></tr>
+                        <tr><td>EUR (€)</td><td>1.17</td><td><button type="button" class="btn-small">Edit</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Users &amp; Booking Constraints</h2>
+            <p>Admin controls placeholder for updating end-user details, resetting passwords, and editing booking rules (max advance days, max stay, discounts, and cancellation charges).</p>
+            <div class="btn-row">
+                <button type="button" class="btn-outline">Manage Users</button>
+                <button type="button" class="btn-outline">Edit Constraints</button>
+                <a href="{{ url_for('account') }}" class="btn-outline">Admin Password</a>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

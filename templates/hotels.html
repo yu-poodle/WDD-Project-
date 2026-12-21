@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Our Hotels - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="page-header">
+        <h1>Our Hotels &amp; Rooms</h1>
+        <p>Filter UK destinations, compare room types, and view prices in your preferred currency.</p>
+    </div>
+
+    <!-- Search & Currency Filter UI -->
+    <form action="#" method="get" class="filter-bar">
+        <div class="search-field">
+            <label for="f_city">City</label>
+            <select id="f_city" name="city">
+                <option value="">All Cities</option>
+                <option>Aberdeen</option>
+                <option>Belfast</option>
+                <option>Birmingham</option>
+                <option>Bournemouth</option>
+                <option>Bristol</option>
+                <option>Cardiff</option>
+                <option>Edinburgh</option>
+                <option>Glasgow</option>
+                <option>Kent</option>
+                <option>London</option>
+                <option>Manchester</option>
+                <option>New Castle</option>
+                <option>Norwich</option>
+                <option>Nottingham</option>
+                <option>Oxford</option>
+                <option>Plymouth</option>
+                <option>Swansea</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label for="f_checkin">Check-in</label>
+            <input type="date" id="f_checkin" name="checkin">
+        </div>
+
+        <div class="search-field">
+            <label for="f_checkout">Check-out</label>
+            <input type="date" id="f_checkout" name="checkout">
+        </div>
+
+        <div class="search-field">
+            <label for="f_type">Room Type</label>
+            <select id="f_type" name="room_type">
+                <option value="">All Types</option>
+                <option>Standard</option>
+                <option>Double</option>
+                <option>Family</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label for="f_guests">Guests</label>
+            <input type="number" id="f_guests" name="guests" min="1" max="4" value="1">
+        </div>
+
+        <div class="search-field">
+            <label for="f_currency">Currency</label>
+            <select id="f_currency" name="currency">
+                <option value="GBP">GBP (£)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-primary search-btn">Filter</button>
+    </form>
+
+    <!-- Room Type Rules Summary -->
+    <div class="section-subtitle">
+        <h2>Room Types</h2>
+    </div>
+
+    <div class="card-grid room-types-grid">
+        <div class="card">
+            <span class="card-label">30% of Hotel Rooms</span>
+            <h2>Standard Room</h2>
+            <p>Max <strong>1 guest</strong>. Base nightly rate for the selected city and season.</p>
+            <p class="card-meta">Wi-Fi &bull; TV &bull; Mini-bar &bull; Breakfast</p>
+        </div>
+
+        <div class="card">
+            <span class="card-label">50% of Hotel Rooms</span>
+            <h2>Double Room</h2>
+            <p>Max <strong>2 guests</strong>. <strong>+20%</strong> above Standard rate (extra <strong>+10%</strong> of Standard rate for 2nd guest).</p>
+            <p class="card-meta">Wi-Fi &bull; TV &bull; Mini-bar &bull; Breakfast</p>
+        </div>
+
+        <div class="card">
+            <span class="card-label">20% of Hotel Rooms</span>
+            <h2>Family Room</h2>
+            <p>Max <strong>4 guests</strong>. <strong>+50%</strong> above Standard rate for spacious family stays.</p>
+            <p class="card-meta">Wi-Fi &bull; TV &bull; Mini-bar &bull; Breakfast</p>
+        </div>
+    </div>
+
+    <!-- Sample Hotel Listing Results -->
+    <div class="section-subtitle">
+        <h2>Sample Available Properties</h2>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">London &bull; 160 Rooms</span>
+                <span class="badge badge-available">Available</span>
+            </div>
+            <h2>World Hotel London</h2>
+            <p>Standard Room &bull; Wi-Fi, TV, Mini-bar, Breakfast</p>
+            <p class="card-meta">Off-peak: £100 / night &nbsp;|&nbsp; Peak: £200 / night</p>
+            <a href="{{ url_for('booking') }}" class="btn-outline">Select &amp; Book</a>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">Edinburgh &bull; 120 Rooms</span>
+                <span class="badge badge-available">Available</span>
+            </div>
+            <h2>World Hotel Edinburgh</h2>
+            <p>Double Room &bull; Wi-Fi, TV, Mini-bar, Breakfast</p>
+            <p class="card-meta">Off-peak: £96 / night &nbsp;|&nbsp; Peak: £192 / night</p>
+            <a href="{{ url_for('booking') }}" class="btn-outline">Select &amp; Book</a>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">Manchester &bull; 150 Rooms</span>
+                <span class="badge badge-available">Available</span>
+            </div>
+            <h2>World Hotel Manchester</h2>
+            <p>Family Room &bull; Wi-Fi, TV, Mini-bar, Breakfast</p>
+            <p class="card-meta">Off-peak: £135 / night &nbsp;|&nbsp; Peak: £270 / night</p>
+            <a href="{{ url_for('booking') }}" class="btn-outline">Select &amp; Book</a>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">Bristol &bull; 100 Rooms</span>
+                <span class="badge badge-available">Available</span>
+            </div>
+            <h2>World Hotel Bristol</h2>
+            <p>Standard Room &bull; Wi-Fi, TV, Mini-bar, Breakfast</p>
+            <p class="card-meta">Off-peak: £70 / night &nbsp;|&nbsp; Peak: £140 / night</p>
+            <a href="{{ url_for('booking') }}" class="btn-outline">Select &amp; Book</a>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">Oxford &bull; 90 Rooms</span>
+                <span class="badge badge-booked">Limited</span>
+            </div>
+            <h2>World Hotel Oxford</h2>
+            <p>Double Room &bull; Wi-Fi, TV, Mini-bar, Breakfast</p>
+            <p class="card-meta">Off-peak: £108 / night &nbsp;|&nbsp; Peak: £216 / night</p>
+            <a href="{{ url_for('booking') }}" class="btn-outline">Select &amp; Book</a>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">Kent &bull; 100 Rooms</span>
+                <span class="badge badge-available">Available</span>
+            </div>
+            <h2>World Hotel Kent</h2>
+            <p>Family Room &bull; Wi-Fi, TV, Mini-bar, Breakfast</p>
+            <p class="card-meta">Off-peak: £120 / night &nbsp;|&nbsp; Peak: £210 / night</p>
+            <a href="{{ url_for('booking') }}" class="btn-outline">Select &amp; Book</a>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

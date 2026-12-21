@@ -6,7 +6,7 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"> 
 
-    <title>{% block title %}World Hotel{% endblock %}</title>
+    <title>{% block title %}World Hotels{% endblock %}</title>
 </head>
 <body>
 
@@ -15,7 +15,7 @@
 
     <div class="nav-container">
 
-        <!Logo and brand name!>
+        <!--Logo and brand name-->
         <a href="{{ url_for('hello') }}" class="brand">
 
             <div class="brand-logo">
@@ -27,28 +27,30 @@
         </a>
 
 
-        <! Navigation links !>
+        <!-- Navigation links -->
         <nav class="nav-links">
 
-            <a href="{{ url_for('hello') }}" class="active">Home</a>
+            <a href="{{ url_for('hello') }}" class="{% if request.endpoint == 'hello' %}active{% endif %}">Home</a>
 
-            <a href="#">Destinations</a>
+            <a href="{{ url_for('destinations') }}" class="{% if request.endpoint == 'destinations' %}active{% endif %}">Destinations</a>
 
-            <a href="#">Our Hotels</a>
+            <a href="{{ url_for('hotels') }}" class="{% if request.endpoint == 'hotels' %}active{% endif %}">Our Hotels</a>
 
-            <a href="#">Offers</a>
+            <a href="{{ url_for('offers') }}" class="{% if request.endpoint == 'offers' %}active{% endif %}">Offers</a>
 
-            <a href="#">About</a>
+            <a href="{{ url_for('bookings') }}" class="{% if request.endpoint == 'bookings' %}active{% endif %}">My Bookings</a>
+
+            <a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a>
 
         </nav>
 
 
-        <!Account links!>
+        <!--Account links-->
         <div class="nav-account">
 
-            <a href="#" class="login-link">Login</a>
+            <a href="{{ url_for('login') }}" class="login-link">Login</a>
 
-            <a href="#" class="register-link">Register</a>
+            <a href="{{ url_for('register') }}" class="register-link">Register</a>
 
         </div>
 
@@ -61,6 +63,40 @@
 <main>
     {% block content %}{% endblock %}
 </main>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <p class="footer-brand">WORLD HOTELS</p>
+            <p class="footer-text">Comfortable stays across 17 UK cities.</p>
+        </div>
+
+        <div class="footer-col">
+            <p class="footer-heading">Explore</p>
+            <a href="{{ url_for('destinations') }}">Destinations</a>
+            <a href="{{ url_for('hotels') }}">Our Hotels</a>
+            <a href="{{ url_for('offers') }}">Discounts &amp; Policies</a>
+        </div>
+
+        <div class="footer-col">
+            <p class="footer-heading">Account</p>
+            <a href="{{ url_for('bookings') }}">My Bookings</a>
+            <a href="{{ url_for('account') }}">Account &amp; Password</a>
+            <a href="{{ url_for('admin') }}">Admin Portal</a>
+        </div>
+
+        <div class="footer-col">
+            <p class="footer-heading">Information</p>
+            <a href="{{ url_for('about') }}">About &amp; LESP</a>
+            <a href="{{ url_for('about') }}#privacy">Privacy Policy</a>
+            <a href="{{ url_for('about') }}#terms">Terms of Service</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 World Hotels. UI Prototype.</p>
+    </div>
+</footer>
 
 </body>
 </html>

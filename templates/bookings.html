@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="page-header">
+        <h1>My Bookings</h1>
+        <p>View, update, cancel your bookings, or download your receipts.</p>
+    </div>
+
+    <div class="info-note">
+        <p><strong>Cancellation Reminder:</strong> 60+ days before booking date = 0% charge &bull; 30–60 days = up to 50% charge &bull; Within 30 days = 100% charge.</p>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Hotel</th>
+                    <th>Room Type</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>WH-2026-0001</td>
+                    <td>London</td>
+                    <td>Standard</td>
+                    <td>2026-09-15</td>
+                    <td>2026-09-18</td>
+                    <td>£240.00</td>
+                    <td><span class="badge badge-available">Confirmed</span></td>
+                    <td class="actions-cell">
+                        <a href="{{ url_for('receipt') }}" class="btn-small">Receipt</a>
+                        <a href="{{ url_for('booking') }}" class="btn-small">Update</a>
+                        <button type="button" class="btn-small btn-danger">Cancel</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>WH-2026-0002</td>
+                    <td>Edinburgh</td>
+                    <td>Double</td>
+                    <td>2026-11-10</td>
+                    <td>2026-11-13</td>
+                    <td>£518.40</td>
+                    <td><span class="badge badge-available">Confirmed</span></td>
+                    <td class="actions-cell">
+                        <a href="{{ url_for('receipt') }}" class="btn-small">Receipt</a>
+                        <a href="{{ url_for('booking') }}" class="btn-small">Update</a>
+                        <button type="button" class="btn-small btn-danger">Cancel</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="btn-row">
+        <a href="{{ url_for('booking') }}" class="btn-primary">Create New Booking</a>
+    </div>
+
+</section>
+
+{% endblock %}

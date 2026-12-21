@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Book a Room - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="page-header">
+        <h1>Room Booking</h1>
+        <p>Complete your reservation details (max 90 days in advance, max 30-day stay).</p>
+    </div>
+
+    <div class="two-col">
+
+        <!-- Booking Form UI -->
+        <div class="card">
+            <h2>Guest &amp; Stay Details</h2>
+
+            <form action="{{ url_for('receipt') }}" method="get" class="simple-form">
+                <div class="form-group">
+                    <label for="b_city">City / Hotel</label>
+                    <select id="b_city" name="city">
+                        <option>London</option>
+                        <option>Edinburgh</option>
+                        <option>Manchester</option>
+                        <option>Bristol</option>
+                        <option>Oxford</option>
+                        <option>Aberdeen</option>
+                        <option>Belfast</option>
+                        <option>Birmingham</option>
+                        <option>Bournemouth</option>
+                        <option>Cardiff</option>
+                        <option>Glasgow</option>
+                        <option>Kent</option>
+                        <option>New Castle</option>
+                        <option>Norwich</option>
+                        <option>Nottingham</option>
+                        <option>Plymouth</option>
+                        <option>Swansea</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="b_checkin">Check-in Date</label>
+                        <input type="date" id="b_checkin" name="checkin">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="b_checkout">Check-out Date</label>
+                        <input type="date" id="b_checkout" name="checkout">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="b_room_type">Room Type</label>
+                        <select id="b_room_type" name="room_type">
+                            <option>Standard (Max 1 guest)</option>
+                            <option>Double (Max 2 guests)</option>
+                            <option>Family (Max 4 guests)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="b_guests">Guests</label>
+                        <input type="number" id="b_guests" name="guests" min="1" max="4" value="1">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="b_rooms">Number of Rooms</label>
+                        <input type="number" id="b_rooms" name="rooms" min="1" max="10" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="b_currency">Currency</label>
+                        <select id="b_currency" name="currency">
+                            <option value="GBP">GBP (£)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Confirm Booking (Simulated Payment)</button>
+                <a href="{{ url_for('receipt') }}" class="btn-outline full-btn">PayPal Payment Placeholder</a>
+            </form>
+        </div>
+
+        <!-- Price Summary UI -->
+        <div class="card">
+            <h2>Booking Summary</h2>
+            <p class="policy-desc">Sample breakdown (UI placeholder):</p>
+
+            <div class="summary-list">
+                <div class="summary-row"><span>Hotel</span><span>World Hotel London</span></div>
+                <div class="summary-row"><span>Room Type</span><span>Standard Room</span></div>
+                <div class="summary-row"><span>Season</span><span>Off-Peak</span></div>
+                <div class="summary-row"><span>Nights</span><span>3 nights</span></div>
+                <div class="summary-row"><span>Base Rate</span><span>£100 / night</span></div>
+                <div class="summary-row"><span>Advance Discount</span><span>-20% (60–79 days)</span></div>
+                <div class="summary-row summary-total"><span>Total (GBP)</span><span>£240.00</span></div>
+            </div>
+
+            <div class="info-note compact-note">
+                <p>Payment is simulated for this project. A unique Booking ID and receipt will be shown after confirmation.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

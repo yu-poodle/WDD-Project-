@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Offers &amp; Policies - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="page-header">
+        <h1>Discounts &amp; Booking Policies</h1>
+        <p>Advance booking discounts, cancellation charges, and stay rules.</p>
+    </div>
+
+    <!-- Advance Booking Discounts Table -->
+    <div class="policy-box">
+        <h2>Advance Booking Discounts</h2>
+        <p class="policy-desc">Discounts are calculated from the check-in date and applied to the total booking price.</p>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Days in Advance</th>
+                        <th>Discount on Total Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Between 80 and 90 days</td>
+                        <td><strong>30%</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Between 60 and 79 days</td>
+                        <td><strong>20%</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Between 45 and 59 days</td>
+                        <td><strong>10%</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Under 45 days</td>
+                        <td>No discount</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Cancellation Charges Table -->
+    <div class="policy-box">
+        <h2>Cancellation Charges</h2>
+        <p class="policy-desc">Cancellation fees depend on how many days before the booking date you cancel.</p>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Cancellation Window</th>
+                        <th>Charge</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>More than 60 days before booking date</td>
+                        <td><strong>No charge (0%)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Between 30 and 60 days before booking date</td>
+                        <td><strong>Up to 50%</strong> of booking price</td>
+                    </tr>
+                    <tr>
+                        <td>Within 30 days of booking date</td>
+                        <td><strong>100%</strong> of booking price</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Constraints Summary -->
+    <div class="card-grid">
+        <div class="card">
+            <span class="card-label">Booking Window</span>
+            <h2>Up to 3 Months</h2>
+            <p>Rooms can be reserved up to 90 days in advance based on check-in date.</p>
+        </div>
+
+        <div class="card">
+            <span class="card-label">Stay Length</span>
+            <h2>Max 30 Days</h2>
+            <p>Single bookings are limited to 30 days. Longer stays require separate bookings.</p>
+        </div>
+
+        <div class="card">
+            <span class="card-label">Currency Support</span>
+            <h2>Multi-Currency</h2>
+            <p>Base rates are listed in GBP with options to view prices in USD or EUR.</p>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

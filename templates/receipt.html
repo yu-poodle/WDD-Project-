@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Receipt - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="page-section auth-section">
+
+    <div class="card receipt-card">
+        <div class="card-top">
+            <span class="card-label">Booking Confirmation</span>
+            <span class="badge badge-available">Confirmed</span>
+        </div>
+
+        <h1>Booking Receipt</h1>
+        <p class="card-meta">Booking ID: <strong>WH-2026-0001</strong> (sample)</p>
+
+        <div class="summary-list">
+            <div class="summary-row"><span>Guest Name</span><span>Guest Name Placeholder</span></div>
+            <div class="summary-row"><span>Hotel</span><span>World Hotel London</span></div>
+            <div class="summary-row"><span>Room Type</span><span>Standard Room (1 Guest)</span></div>
+            <div class="summary-row"><span>Check-in</span><span>2026-09-15</span></div>
+            <div class="summary-row"><span>Check-out</span><span>2026-09-18</span></div>
+            <div class="summary-row"><span>Features</span><span>Wi-Fi, TV, Mini-bar, Breakfast</span></div>
+            <div class="summary-row"><span>Currency</span><span>GBP (£)</span></div>
+            <div class="summary-row"><span>Subtotal</span><span>£300.00</span></div>
+            <div class="summary-row"><span>Advance Discount (20%)</span><span>-£60.00</span></div>
+            <div class="summary-row summary-total"><span>Total Paid</span><span>£240.00</span></div>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="btn-primary">Print / Download Receipt</button>
+            <a href="{{ url_for('bookings') }}" class="btn-outline">View My Bookings</a>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
