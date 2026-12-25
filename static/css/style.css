@@ -904,3 +904,22 @@ img {
     }
 }
 
+/* 
+   13. FLASH MESSAGES
+*/
+
+.flash {
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 4px;
+}
+
+.flash.success {
+  background-color: #1f4d36;
+  color: #e8fff2;
+}
+
+.flash.error {
+  background-color: #5c1f24;
+  color: #ffe8ea;
+}

@@ -1,3 +1,4 @@
+-- Active: 1796749346055@@127.0.0.1@3307@world_hotels
 USE world_hotels;
 
 INSERT INTO roles (role_name) VALUES ('standard'), ('admin');

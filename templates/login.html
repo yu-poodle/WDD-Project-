@@ -9,8 +9,18 @@
     <div class="auth-card">
         <h1>Login</h1>
         <p>Sign in to manage your stays, bookings, and receipts.</p>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-container">
+              {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
 
-        <form action="#" method="post" class="simple-form">
+        <form action="{{ url_for('login') }}" method="post" class="simple-form">
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" placeholder="you@example.com" required>
